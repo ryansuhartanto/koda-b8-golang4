@@ -1,7 +1,9 @@
 package main
 
 import (
+	"bufio"
 	"fmt"
+	"os"
 
 	"github.com/ryansuhartanto/koda-b8-golang4/users"
 )
@@ -30,10 +32,14 @@ var data = []string{
 }
 
 func main() {
+	scanner := bufio.NewScanner(os.Stdin)
+
+	fmt.Print("Masukan user yang ingin dicari: ")
+	scanner.Scan()
 
 	found := users.SearchPerson(
 		data,
-		"M",
+		scanner.Text(),
 	)
 
 	for _, user := range found {
